@@ -10,3 +10,7 @@ updates:
     directory: /.docker
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
+    ignore:
+      # Each Dockerfile targets one PHP version. Only patch releases are updated.
+      - dependency-name: "php"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
